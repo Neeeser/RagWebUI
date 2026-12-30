@@ -2,7 +2,7 @@
 how to start this file
 pip install -r requirements.txt
 
-uvicorn FastAPI:app --port 8000 --reload
+uvicorn FastAPI:app --port 8000 --reload --env-file .env
 
 """
 

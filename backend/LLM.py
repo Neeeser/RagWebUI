@@ -9,11 +9,8 @@ class LLMInteraction:
         self.model = model
         self.local_model = True  # default to true, assuming most models are local
         self.conversation_history = []
-        self.api_key = None
-        # read the api key from the openrouter.txt file if it exists and is not empty
-        if os.path.exists('openrouter.txt') and os.path.getsize('openrouter.txt') > 0:
-            with open('openrouter.txt', 'r') as file:
-                self.api_key = file.read().strip()
+        # optional: without a key, only local models are available
+        self.api_key = os.environ.get("OPENROUTER_API_KEY")
         if self.api_key:
             self.client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=self.api_key)
         # determine if the model is local or paid and initialize accordingly

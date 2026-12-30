@@ -211,3 +211,8 @@ next-env.d.ts
 backend/database.db
 
 backend/chromadb
+
+# environment files
+.env
+.env.*
+!.env.example

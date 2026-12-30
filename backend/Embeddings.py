@@ -1,6 +1,7 @@
 import chromadb
 from typing import List, Dict, Tuple
 from UploadHandler import UploadHandler
+import os
 import uuid
 import cohere
 
@@ -8,8 +9,7 @@ class EmbeddingHandler:
     def __init__(self, persist_directory: str = "./chromadb", similarity_score: float = 0.01, collection: str = "crisischatbot", chunk_size: int = 1000, chunk_overlap: int = 0):
         self.db = chromadb.PersistentClient(path=persist_directory)
         self.collection = self.db.get_or_create_collection(collection)
-        with open("cohere.txt", "r") as file:
-            self.cohere_key = file.read().strip()
+        self.cohere_key = os.environ["COHERE_API_KEY"]
         self.upload_handler = UploadHandler()
         self.co = cohere.Client(self.cohere_key)
         self.similarity_score = similarity_score

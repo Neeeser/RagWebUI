@@ -24,8 +24,7 @@ class UploadHandler:
         self.h.ignore_links = True
         self.h.ignore_images = True
         self.h.ignore_emphasis = True
-        with open('scrapingant.txt', 'r') as file:
-            self.scraping_key = file.read().strip()
+        self.scraping_key = os.environ["SCRAPINGANT_API_KEY"]
         
         
     def handle_file(self, file: bytes, filename: str):
